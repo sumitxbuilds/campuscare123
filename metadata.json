@@ -1,0 +1,6 @@
+{
+  "name": "CampusCare AI",
+  "description": "Intelligent campus wellness, triage coordination, and student support operations platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

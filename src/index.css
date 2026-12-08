@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-carbon-950: #0d0d0f;
+  --color-carbon-900: #151518;
+  --color-carbon-850: #19191d;
+  --color-carbon-800: #1e1e22;
+  --color-carbon-700: #28282e;
+
+  --color-teal-500: #14b8a6;
+  --color-teal-400: #2dd4bf;
+  --color-teal-600: #0d9488;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #f6f5f2;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #0d9488;
+  --primary-foreground: #ffffff;
+  --secondary: #eeece7;
+  --secondary-foreground: #1c1b18;
+  --muted: #f2f0ec;
+  --muted-foreground: #5b5b63;
+  --accent: #e4f3f1;
+  --accent-foreground: #0f766e;
+  --destructive: #dc2626;
+  --border: #e4e2dc;
+  --input: #d5d2ca;
+  --ring: #14b8a6;
+  --chart-1: #14b8a6;
+  --chart-2: #d97706;
+  --chart-3: #059669;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+  --radius: 0.625rem;
+
+  --sidebar: #faf9f7;
+  --sidebar-foreground: #1c1b18;
+  --sidebar-primary: #0d9488;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6f5f3;
+  --sidebar-accent-foreground: #0f766e;
+  --sidebar-border: #e6e4de;
+  --sidebar-ring: #14b8a6;
+}
+
+.dark {
+  --background: #0d0d0f;
+  --foreground: #f3f3f4;
+  --card: #151518;
+  --card-foreground: #f3f3f4;
+  --popover: #19191d;
+  --popover-foreground: #f3f3f4;
+  --primary: #14b8a6;
+  --primary-foreground: #042f2e;
+  --secondary: #1e1e22;
+  --secondary-foreground: #e4e4e7;
+  --muted: #18181b;
+  --muted-foreground: #9b9ba3;
+  --accent: #172321;
+  --accent-foreground: #5eead4;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #2dd4bf;
+  --chart-1: #2dd4bf;
+  --chart-2: #f59e0b;
+  --chart-3: #34d399;
+  --chart-4: #fb7185;
+  --chart-5: #10b981;
+
+  --sidebar: #0b0b0d;
+  --sidebar-foreground: #d4d4d8;
+  --sidebar-primary: #14b8a6;
+  --sidebar-primary-foreground: #042f2e;
+  --sidebar-accent: rgba(20, 184, 166, 0.12);
+  --sidebar-accent-foreground: #5eead4;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #2dd4bf;
+}
+
+/* Distinct, rich, silent per-page background palettes (zero navy blue) */
+[data-page='overview'] {
+  --background: #f6f5f2;
+  --card: #ffffff;
+  --muted: #efede8;
+  --secondary: #e9e6df;
+}
+.dark [data-page='overview'] {
+  --background: #0d0d0f;
+  --card: #151518;
+  --muted: #18181c;
+  --secondary: #1f1f24;
+}
+
+[data-page='issues'] {
+  --background: #f1f5f3;
+  --card: #fbfdfc;
+  --muted: #e5ece8;
+  --secondary: #dde6e1;
+}
+.dark [data-page='issues'] {
+  --background: #0b120f;
+  --card: #121b17;
+  --muted: #15201b;
+  --secondary: #1b2822;
+}
+
+[data-page='issue-detail'] {
+  --background: #f6f2ed;
+  --card: #fdfcfa;
+  --muted: #ece5dc;
+  --secondary: #e4dbd0;
+}
+.dark [data-page='issue-detail'] {
+  --background: #130f0c;
+  --card: #1c1612;
+  --muted: #211a15;
+  --secondary: #282019;
+}
+
+[data-page='report'] {
+  --background: #eff5f4;
+  --card: #fafdfc;
+  --muted: #e2ecea;
+  --secondary: #d9e6e3;
+}
+.dark [data-page='report'] {
+  --background: #091312;
+  --card: #101c1b;
+  --muted: #142220;
+  --secondary: #192b28;
+}
+
+[data-page='triage'] {
+  --background: #f7f3eb;
+  --card: #fdfbf7;
+  --muted: #ede6d9;
+  --secondary: #e5dccb;
+}
+.dark [data-page='triage'] {
+  --background: #14110b;
+  --card: #1d1810;
+  --muted: #221d13;
+  --secondary: #2a2418;
+}
+
+[data-page='hubs'] {
+  --background: #f2f5f0;
+  --card: #fbfcfa;
+  --muted: #e6ece2;
+  --secondary: #dde5d7;
+}
+.dark [data-page='hubs'] {
+  --background: #0e120e;
+  --card: #161c16;
+  --muted: #192119;
+  --secondary: #202a20;
+}
+
+[data-page='analytics'] {
+  --background: #f6f1f3;
+  --card: #fdfafb;
+  --muted: #ece2e6;
+  --secondary: #e4d7dc;
+}
+.dark [data-page='analytics'] {
+  --background: #140d10;
+  --card: #1d1317;
+  --muted: #22171b;
+  --secondary: #2b1d22;
+}
+
+[data-page='demo'] {
+  --background: #f6f4ef;
+  --card: #fcfbf8;
+  --muted: #ece8de;
+  --secondary: #e4dfd2;
+}
+.dark [data-page='demo'] {
+  --background: #13100d;
+  --card: #1c1813;
+  --muted: #211c16;
+  --secondary: #29231b;
+}
+
+[data-page='design-system'] {
+  --background: #f4f4f5;
+  --card: #ffffff;
+  --muted: #eaeaea;
+  --secondary: #e2e2e4;
+}
+.dark [data-page='design-system'] {
+  --background: #101012;
+  --card: #18181b;
+  --muted: #1d1d21;
+  --secondary: #242429;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: 0.005em;
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(20, 184, 166, 0.035),
+      transparent 70%
+    );
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Polished scrollbar styling for quiet carbon workspace */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.38);
+}
